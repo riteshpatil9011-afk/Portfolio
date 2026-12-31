@@ -33,11 +33,12 @@ header {
     border-bottom: 1px solid #493364;
 }
 
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap : 20px;
+    }
 
 .nav-links {
     display: flex;
@@ -148,7 +149,8 @@ nav {
 .social-links {
     display: flex;
     gap: 20px;
-    margin-top: 30px;
+    margin-top: 20px;
+    margin-left: 20px;
 }
 
 .social-links a {
@@ -470,13 +472,35 @@ footer p {
     font-size: 14px;
 }
 
-                        /* Responsive design for tablets and mobile */
+/* Theme Switcher Button */
+.theme-toggle {
+    background: rgba(255, 255, 255, 0.05);
+    color: #A78BFA;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 17px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: rgba(139, 92, 246, 0.12);
+    border-color: #A78BFA;
+    transform: rotate(15deg);
+}
+
+                    /* Responsive design for tablets and mobile */
 /* media quari */
 @media (max-width: 768px) {
 
     /* Mobile navigation layout */
-    nav {
-        flex-direction: column;
+     nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
         gap: 15px;
     }
         /* Mobile logo */
@@ -517,6 +541,21 @@ footer p {
     /* Mobile home heading */
     .home-content h1 {
         font-size: 32px;
+    }
+
+    .home-buttons{
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 12px;
+    }
+
+    .home-buttons a{
+        flex: 1;
+        min-width: 0;
+        padding: 10px 8px;
+        font-size: 13px;
+        text-align: center;
+        white-space: nowrap;
     }
 
         /* Mobile about section */
@@ -569,9 +608,73 @@ footer p {
         font-size: 30px;
     }
 
+      .theme-toggle {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+  
+
+    .logo {
+        order: 1;
+    }
+
+    .theme-toggle {
+        order: 2;
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+    }
+
+    .nav-links {
+        order: 3;
+    }
 
 
 
 
+}
 
+/* Tablet Theme Toggle */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .theme-toggle {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+        margin-left: auto;
+    }
+}
+
+/* iPad Mini Navbar */
+@media (min-width: 768px) and (max-width: 799px) {
+
+    nav {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo {
+        order: 1;
+        flex-shrink: 0;
+    }
+
+    .nav-links {
+        order: 2;
+        gap: 12px;
+        flex: 1;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .theme-toggle {
+        order: 3;
+        flex-shrink: 0;
+        margin-left: 0;
+    }
 }
